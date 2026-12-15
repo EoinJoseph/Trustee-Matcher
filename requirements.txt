@@ -1,0 +1,42 @@
+# Direct dependencies for the Trustee Matcher.
+# Run: pip install -r requirements.txt
+#
+# This is the runtime install. For development (with tests, linter,
+# type-checker), use:  pip install -e ".[dev]"
+
+# HTTP client used by every scraper and the website scanner.
+httpx==0.28.1
+
+# (No Playwright — see saxbam_scraper.py top-of-file comment for why.
+# Briefly: we'd added it to get past what looked like JS-rendered
+# Saxton Bampfylde listings; turned out we just had the wrong URL.
+# Their listings live at roles.saxbam.com, not www.saxbam.com, and
+# the correct URL is server-rendered HTML. Plain httpx works fine.)
+
+# HTML parsing — the scrapers use BeautifulSoup with the html.parser backend.
+beautifulsoup4==4.12.3
+
+# Tabular data handling — used to load the Charity Commission JSON dumps,
+# the matched-roles CSVs, and the candidate shortlist.
+pandas==3.0.2
+
+# Anthropic API client — used by src/claude_evaluator.py once TU's API
+# account is set up and live mode is switched on.
+anthropic==0.97.0
+
+# Environment variable loading from .env files.
+python-dotenv==1.2.2
+
+# M1 web app — FastAPI + helpers used by the auth/matches/candidates routers.
+fastapi==0.118.0
+uvicorn[standard]==0.32.1
+itsdangerous==2.2.0
+pydantic[email]==2.9.2
+python-multipart==0.0.20
+
+# M1.1 — persistence layer. SQLAlchemy ORM + Alembic migrations.
+# psycopg[binary] is the production Postgres driver (Fly Postgres);
+# local dev uses SQLite via the stdlib so no extra driver is needed.
+SQLAlchemy==2.0.49
+alembic==1.18.4
+psycopg[binary]==3.2.10

@@ -1,0 +1,96 @@
+{
+ "s1": [
+  [
+   "Hi! Welcome to the Trustee Matcher. Let me show you how it finds trustee roles that really fit your candidates.",
+   null
+  ]
+ ],
+ "s2": [
+  [
+   "Everything starts here, on Home. You can add a new candidate, or a new organisation, in a couple of clicks.",
+   null
+  ],
+  [
+   "And just underneath, you'll see your candidates, and how many open roles we're keeping an eye on.",
+   null
+  ]
+ ],
+ "s3": [
+  [
+   "Every candidate belongs to an organisation, so let's set one up first. Give it a name, pick a colour, and you're done.",
+   null
+  ]
+ ],
+ "s4": [
+  [
+   "Next comes the brief. Tell us what they care about, what they're great at, and where they'd like to be.",
+   null
+  ],
+  [
+   "Strict criteria are the deal-breakers. If a role breaks one, we simply leave it out.",
+   null
+  ]
+ ],
+ "s5": [
+  [
+   "On Recruiter websites, you'll find open trustee roles from over twenty-five job boards and search firms, ranked against the brief.",
+   "On Recruiter websites, you'll find open trustee roles from over 25 job boards and search firms, ranked against the brief."
+  ],
+  [
+   "And before it scores anything, the matcher reads the whole advert, role pack and all.",
+   null
+  ]
+ ],
+ "s6": [
+  [
+   "Every match tells you why it's there. Only roles where everything lines up score highly, so the best fits are always at the top.",
+   null
+  ]
+ ],
+ "s7": [
+  [
+   "Charity websites finds roles that are never advertised, by reading charities' own websites for trustee vacancies.",
+   null
+  ],
+  [
+   "And for each one, you'll see the evidence, quoted straight from the site.",
+   null
+  ]
+ ],
+ "s8": [
+  [
+   "Like the look of a role? Star it, and it goes onto the candidate's shortlist.",
+   null
+  ],
+  [
+   "Not quite right? Give it a thumbs-down and tell us why. That's how the matcher keeps getting sharper.",
+   null
+  ]
+ ],
+ "s9": [
+  [
+   "Every morning at five, the matcher checks for new roles. When it finds one that's an eighty percent match or better, you'll see it flagged on Home.",
+   "Every morning at 05:00, the matcher checks for new roles. When it finds one that's an 80% match or better, you'll see it flagged on Home."
+  ],
+  [
+   "And if you ever want to browse the lot, All roles shows every open role, from every recruiter website.",
+   null
+  ]
+ ],
+ "s10": [
+  [
+   "One thing to remember: keep opening the candidates you're working on. If one isn't opened for a week, its daily matching pauses, to save money.",
+   null
+  ],
+  [
+   "Leave it for two weeks, and it's archived automatically. Don't worry, nothing's lost. You can restore it any time, and it catches straight up.",
+   null
+  ]
+ ],
+ "s11": [
+  [
+   "So, add an organisation, then your first candidate, and the matcher takes it from there.",
+   null
+  ]
+ ]
+}

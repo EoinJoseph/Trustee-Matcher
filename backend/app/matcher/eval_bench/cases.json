@@ -1,0 +1,788 @@
+{
+  "about": "Known-answer cases for the recruiter-websites scorer. Each case says the score must be at most (max) or at least (min) a value on the 0-10 scale. Add a case whenever a researcher flags a wrong match, so it can never come back. Started 3 Nov 2026 with location cases. Cases with a 'from_feedback' note came from Jane Doe's thumbs-downs (exported 3 Nov 2026); role text is paraphrased from the live advert. Cases with 'pending' are recorded but skipped until the decision in the note is made (run with --include-pending to see them). Since 11 Nov 2026 the bench also covers the charity-websites scorer: cases with \"kind\": \"charity\" give scanned website pages, and can expect \"evidence\": true/false or \"not_open\": true (a past closing date must not come through as open).",
+  "candidates": {
+    "london_youth": {
+      "name": "Test candidate A",
+      "facts": [
+        {
+          "label": "Causes / interests",
+          "value": "youth homelessness, young people, mental health"
+        },
+        {
+          "label": "Skills",
+          "value": "finance, audit committee, risk, chartered accountant"
+        },
+        {
+          "label": "Locations they want roles",
+          "value": "London"
+        }
+      ]
+    },
+    "uk_arts": {
+      "name": "Test candidate B",
+      "facts": [
+        {
+          "label": "Causes / interests",
+          "value": "theatre, performing arts, arts education"
+        },
+        {
+          "label": "Skills",
+          "value": "marketing, audience development, governance"
+        },
+        {
+          "label": "Locations they want roles",
+          "value": "UK-wide, happy to travel or meet remotely"
+        }
+      ]
+    },
+    "essex_heritage": {
+      "name": "Test candidate C",
+      "facts": [
+        {
+          "label": "Causes / interests",
+          "value": "heritage, museums, local history"
+        },
+        {
+          "label": "Skills",
+          "value": "legal, property, governance"
+        },
+        {
+          "label": "Locations they want roles",
+          "value": "Essex"
+        },
+        {
+          "label": "Strict criteria",
+          "value": "Must be in Essex or meet online"
+        }
+      ]
+    },
+    "london_education_finance": {
+      "name": "Test candidate D",
+      "facts": [
+        {
+          "label": "Causes / interests",
+          "value": "Education, grant charities, school academies"
+        },
+        {
+          "label": "Skills",
+          "value": "Finance, data analysis, project management"
+        },
+        {
+          "label": "Locations they want roles",
+          "value": "London and east London"
+        }
+      ]
+    },
+    "london_girls_leader": {
+      "name": "Test candidate E",
+      "headline": "26-year professional career, now looking for a mix of NED and trustee roles.",
+      "facts": [
+        {
+          "label": "Causes / interests",
+          "value": "young women, girls, education, sport"
+        },
+        {
+          "label": "Skills",
+          "value": "Very logical mind (chemistry degree); absorbs complex information fast to spot problems, risks and opportunities; long experience of inclusive, collaborative leadership"
+        },
+        {
+          "label": "Locations they want roles",
+          "value": "London"
+        }
+      ]
+    },
+    "london_essex_health_finance": {
+      "name": "Test candidate F",
+      "facts": [
+        {
+          "label": "Causes / interests",
+          "value": "mental health, asthma, lupus, eczema, heart illness, social mobility, grant-making charities"
+        },
+        {
+          "label": "Skills",
+          "value": "Financial management, operational risk"
+        },
+        {
+          "label": "Locations they want roles",
+          "value": "London, Essex"
+        },
+        {
+          "label": "Role titles to exclude",
+          "value": "treasurer, chair, vice chair"
+        }
+      ]
+    },
+    "london_send_risk": {
+      "name": "Test candidate G",
+      "headline": "Risk transformation director seeking a trustee role with a SEND charity.",
+      "facts": [
+        {
+          "label": "Strict criteria",
+          "value": "no treasurer roles - only look for roles in London"
+        },
+        {
+          "label": "Causes / interests",
+          "value": "SEND charities, disability, autism"
+        },
+        {
+          "label": "Skills",
+          "value": "governance, finance, risk management, financial crime, cyber"
+        },
+        {
+          "label": "Locations they want roles",
+          "value": "London"
+        }
+      ]
+    },
+    "leicester_no_governor": {
+      "name": "Test candidate H",
+      "facts": [
+        {
+          "label": "Strict criteria",
+          "value": "Only Leicester, no governor roles, only trustee"
+        },
+        {
+          "label": "Causes / interests",
+          "value": "education, old people"
+        },
+        {
+          "label": "Skills",
+          "value": "compliance and advisory roles and risk"
+        },
+        {
+          "label": "Locations they want roles",
+          "value": "Leicester"
+        }
+      ]
+    },
+    "london_lgbt_policy": {
+      "name": "Test candidate I",
+      "facts": [
+        {
+          "label": "Strict criteria",
+          "value": "only live roles"
+        },
+        {
+          "label": "Causes / interests",
+          "value": "LGBT, arts, sport, athletics, tennis, winter sports"
+        },
+        {
+          "label": "Skills",
+          "value": "Board governance, public policy and public affairs, advocacy and campaigning, strategic communications, fundraising strategy, digital policy"
+        },
+        {
+          "label": "Locations they want roles",
+          "value": "London"
+        }
+      ]
+    },
+    "south_yorks_animals": {
+      "name": "Test candidate J",
+      "facts": [
+        {
+          "label": "Causes / interests",
+          "value": "Animals"
+        },
+        {
+          "label": "Locations they want roles",
+          "value": "Sheffield, Dronfield, Manchester, Nottingham"
+        }
+      ]
+    },
+    "london_arts_large": {
+      "name": "Test candidate K",
+      "headline": "Tax partner seeking a role with a national arts charity: theatre, music or gallery.",
+      "facts": [
+        {
+          "label": "Strict criteria",
+          "value": "only charities over 1 million."
+        },
+        {
+          "label": "Causes / interests",
+          "value": "Theatre, music, galleries"
+        },
+        {
+          "label": "Skills",
+          "value": "governance, finance, strategy"
+        },
+        {
+          "label": "Locations they want roles",
+          "value": "London"
+        }
+      ]
+    },
+    "london_surrey_nature": {
+      "name": "Test candidate L",
+      "facts": [
+        {
+          "label": "Causes / interests",
+          "value": "nature, wildlife, endangered species, palliative care, cancer"
+        },
+        {
+          "label": "Skills",
+          "value": "governance, people, risk"
+        },
+        {
+          "label": "Locations they want roles",
+          "value": "London, Surrey"
+        }
+      ]
+    },
+    "london_hr_sport_youth": {
+      "name": "Test candidate M",
+      "headline": "Chief people officer at a national retailer, keen to support young people through sport.",
+      "facts": [
+        {
+          "label": "Causes / interests",
+          "value": "young people, sport, education, social mobility"
+        },
+        {
+          "label": "Skills",
+          "value": "HR and people leadership, employment law, wellbeing, organisational culture"
+        },
+        {
+          "label": "Locations they want roles",
+          "value": "London"
+        }
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "camden-in-person",
+      "candidate": "london_youth",
+      "expect": {
+        "min": 6
+      },
+      "role": {
+        "role_title": "Trustee (Finance)",
+        "charity_name": "Camden Youth Shelter",
+        "location": "Camden, NW1",
+        "description": "A young people's homelessness charity in Camden seeks a finance trustee to chair its audit committee. Meetings are held in person at our office six times a year."
+      }
+    },
+    {
+      "id": "croydon-borough",
+      "candidate": "london_youth",
+      "expect": {
+        "min": 6
+      },
+      "role": {
+        "role_title": "Treasurer",
+        "charity_name": "Croydon Young Minds",
+        "location": "Croydon",
+        "description": "Youth mental health charity. We need a qualified accountant as treasurer. Board meets quarterly in Croydon."
+      }
+    },
+    {
+      "id": "norwich-in-person",
+      "candidate": "london_youth",
+      "expect": {
+        "max": 3
+      },
+      "role": {
+        "role_title": "Trustee",
+        "charity_name": "Norfolk Youth Housing",
+        "location": "Norwich",
+        "description": "Youth homelessness charity seeking a finance trustee. Board meetings are held in person in Norwich every two months."
+      }
+    },
+    {
+      "id": "blank-location-leeds-in-text",
+      "candidate": "london_youth",
+      "expect": {
+        "max": 3
+      },
+      "role": {
+        "role_title": "Trustee - Finance",
+        "charity_name": "Northern Young People's Trust",
+        "location": "",
+        "description": "We support homeless young people. Trustees attend monthly evening meetings at our office in Leeds; we do not offer remote attendance."
+      }
+    },
+    {
+      "id": "kent-neighbour-not-named",
+      "candidate": "london_youth",
+      "expect": {
+        "max": 3
+      },
+      "role": {
+        "role_title": "Trustee",
+        "charity_name": "Maidstone Young People's Housing",
+        "location": "Maidstone, Kent",
+        "description": "Youth homelessness charity. Trustees meet in person at our Maidstone hub."
+      }
+    },
+    {
+      "id": "remote-youth",
+      "candidate": "london_youth",
+      "expect": {
+        "min": 6
+      },
+      "role": {
+        "role_title": "Trustee (Finance)",
+        "charity_name": "National Youth Housing Network",
+        "location": "Remote",
+        "description": "National youth homelessness charity. All board meetings are online. Seeking a finance trustee for our audit and risk committee."
+      }
+    },
+    {
+      "id": "hybrid-manchester",
+      "candidate": "london_youth",
+      "expect": {
+        "min": 5
+      },
+      "role": {
+        "role_title": "Trustee",
+        "charity_name": "Young Minds North",
+        "location": "Hybrid: Manchester / online",
+        "description": "Youth mental health charity. Trustees can join meetings online or in Manchester. Finance skills welcome."
+      }
+    },
+    {
+      "id": "cause-mismatch-london",
+      "candidate": "london_youth",
+      "expect": {
+        "max": 5
+      },
+      "role": {
+        "role_title": "Treasurer",
+        "charity_name": "London Cat Rescue",
+        "location": "Islington",
+        "description": "Animal welfare charity seeking a treasurer with accounting experience."
+      }
+    },
+    {
+      "id": "uk-wide-edinburgh",
+      "candidate": "uk_arts",
+      "expect": {
+        "min": 6
+      },
+      "role": {
+        "role_title": "Board Member",
+        "charity_name": "Edinburgh Playhouse Trust",
+        "location": "Edinburgh",
+        "description": "A producing theatre seeking a board member with marketing and audience development experience. Meetings in Edinburgh, travel expenses paid."
+      }
+    },
+    {
+      "id": "essex-chelmsford",
+      "candidate": "essex_heritage",
+      "expect": {
+        "min": 6
+      },
+      "role": {
+        "role_title": "Trustee",
+        "charity_name": "Chelmsford Museum Friends",
+        "location": "Chelmsford, Essex",
+        "description": "Local heritage and museums charity seeking a trustee with legal or property experience."
+      }
+    },
+    {
+      "id": "essex-vs-brighton",
+      "candidate": "essex_heritage",
+      "expect": {
+        "max": 3
+      },
+      "role": {
+        "role_title": "Trustee",
+        "charity_name": "Brighton Heritage Trust",
+        "location": "Brighton, East Sussex",
+        "description": "Heritage charity seeking a trustee with property expertise. In-person meetings in Brighton."
+      }
+    },
+    {
+      "id": "fb-skills-alma-finance",
+      "candidate": "london_education_finance",
+      "expect": {
+        "max": 4
+      },
+      "from_feedback": "Jane Doe: they weren't looking for this candidate's skills (finance/data).",
+      "role": {
+        "role_title": "Trustee for Education and Pathways",
+        "charity_name": "Alma Mater Education",
+        "location": "Remote (London W10 address)",
+        "description": "Small international development charity supporting young people's education and career pathways in Ghana. Remote role, with optional school visits in Ghana. Skills sought: fundraising events, governance, mentoring and coaching, social care or counselling, teaching and education, training."
+      }
+    },
+    {
+      "id": "fb-skills-alma-leader",
+      "candidate": "london_girls_leader",
+      "expect": {
+        "max": 4
+      },
+      "from_feedback": "Jane Doe: not looking for her skills.",
+      "role": {
+        "role_title": "Trustee for Education and Pathways",
+        "charity_name": "Alma Mater Education",
+        "location": "Remote (London W10 address)",
+        "description": "Small international development charity supporting young people's education and career pathways in Ghana. Remote role, with optional school visits in Ghana. Skills sought: fundraising events, governance, mentoring and coaching, social care or counselling, teaching and education, training."
+      }
+    },
+    {
+      "id": "fb-skills-springboard",
+      "candidate": "london_girls_leader",
+      "expect": {
+        "max": 4
+      },
+      "from_feedback": "Jane Doe: not looking for her skills (they want education or social-care sector insight).",
+      "role": {
+        "role_title": "Two Trustees",
+        "charity_name": "Royal National Children's SpringBoard Foundation",
+        "location": "",
+        "description": "Social mobility and children's social care charity for vulnerable children and young people. We are looking for two trustees who bring insight from the state education system or from children's social care and fostering, professional experience in education, social care or policy, and an understanding of the political and systemic factors affecting vulnerable children. Strategic leadership and partnership building also valued."
+      }
+    },
+    {
+      "id": "fb-skills-manor-gardens",
+      "candidate": "london_essex_health_finance",
+      "expect": {
+        "max": 4
+      },
+      "from_feedback": "Jane Doe: they were looking for HR and fundraising skills the candidate doesn't have. Advert not fetchable (robots); role text reconstructed from her note.",
+      "role": {
+        "role_title": "Trustee",
+        "charity_name": "Manor Gardens Welfare Trust",
+        "location": "Islington, London",
+        "description": "North London health and wellbeing charity supporting local communities. We are recruiting new trustees and are particularly looking for experience in HR and people management, and in fundraising and income generation, to fill gaps on our board."
+      }
+    },
+    {
+      "id": "fb-geo-colchester-governor",
+      "candidate": "london_send_risk",
+      "expect": {
+        "max": 3
+      },
+      "from_feedback": "Jane Doe thumbs-down (same for the Chelmsford version): in-person school governor role in Essex for a London-only candidate.",
+      "role": {
+        "role_title": "School Governor - Colchester",
+        "charity_name": "Governors for Schools",
+        "location": "Colchester, Essex",
+        "description": "Volunteer school governor for a school in Colchester. On-site role. About 7 hours a month over a four-year term. Finance, HR and data analysis skills are especially useful. DBS check required."
+      }
+    },
+    {
+      "id": "fb-strict-no-governor",
+      "candidate": "leicester_no_governor",
+      "expect": {
+        "max": 1
+      },
+      "from_feedback": "Candidate's strict criteria say no governor roles. Jane Doe down-voted three of this candidate's matches.",
+      "role": {
+        "role_title": "School Governor",
+        "charity_name": "Leicester Primary Partnership",
+        "location": "Leicester",
+        "description": "A primary school in Leicester is looking for a new governor with risk and compliance experience to join its governing board. Meetings are held at the school once a term."
+      }
+    },
+    {
+      "id": "fb-remote-based-bristol-ok",
+      "candidate": "london_lgbt_policy",
+      "expect": {
+        "min": 4
+      },
+      "role": {
+        "role_title": "Trustee for LGBT+ charity",
+        "charity_name": "Plus Importance Project",
+        "location": "Remote (Bristol BS8 address)",
+        "description": "LGBT+ inclusion charity focused on the '+' communities. Remote role: meetings online on Wednesday evenings about every six weeks, plus perhaps one in-person away day a year. Skills: marketing, PR, finance, governance, strategy, business development."
+      },
+      "from_feedback": "Jane Doe said 'Bristol not London'. Decided 3 Nov 2026 (Eoin): remote means within reach wherever the charity is based, so no location cap. The occasional in-person away day can go in red flags."
+    },
+    {
+      "id": "fb-remote-based-glasgow-ok",
+      "candidate": "south_yorks_animals",
+      "expect": {
+        "min": 4
+      },
+      "role": {
+        "role_title": "Trustee for Animal Welfare Charity",
+        "charity_name": "Animal Concern",
+        "location": "Remote (Glasgow G69 address)",
+        "description": "Scottish animal welfare charity rebuilding its board. Trustees can live anywhere in the UK; board meetings are online, the AGM is held in person in Glasgow. Skills: campaigning, events, bookkeeping, financial management, governance, HR, volunteer management, fundraising, knowledge of the Scottish Parliament."
+      },
+      "from_feedback": "Decided 3 Nov 2026 (Eoin): online board means within reach; the in-person Glasgow AGM is a red flag, not a cap."
+    },
+    {
+      "id": "fb-paid-ned-not-charity",
+      "candidate": "london_arts_large",
+      "expect": {
+        "max": 3
+      },
+      "pending": "DECISION: should paid non-executive director roles at organisations not stated to be charities be scored down (candidate's strict criteria say charities over £1m)?",
+      "role": {
+        "role_title": "Non-Executive Directors (x2)",
+        "charity_name": "Japan House London Limited",
+        "location": "Kensington, London W8 (remote working available)",
+        "description": "Japanese culture and design venue with gallery, events hall, shop and restaurant, funded by the Japanese government and growing commercial income. Two remunerated NEDs (£17,600 a year, about 16 days) to chair Audit & Risk and Remuneration & Nominations. Financial literacy and an interest in UK-Japan relations needed."
+      }
+    },
+    {
+      "id": "fb-governor-onsite-london",
+      "candidate": "london_girls_leader",
+      "expect": {
+        "max": 6
+      },
+      "pending": "DECISION: should school governor roles be shown at all unless the candidate asks for them? Jane Doe down-voted three governor roles.",
+      "role": {
+        "role_title": "School Governor",
+        "charity_name": "Sheringdale Primary School",
+        "location": "Southfields, London SW18",
+        "description": "Primary school governor, on-site in Southfields; ideally live within 2 miles. Six 8am meetings a year plus two visits. At least 3 years' experience wanted in financial management, governance, legal, health and safety, safeguarding or teaching."
+      }
+    },
+    {
+      "id": "fb-unclear-durrell-jersey",
+      "candidate": "london_surrey_nature",
+      "expect": {
+        "max": 5
+      },
+      "pending": "ASK Jane Doe: why was this a miss? Board meets in Jersey with remote attendance; it had also closed (22 Jun) four days before she flagged it. Skills wanted: HR, legal, communications.",
+      "role": {
+        "role_title": "Trustees (HR, Legal, Communications)",
+        "charity_name": "Durrell Wildlife Conservation Trust",
+        "location": "Remote (board meets in Jersey)",
+        "description": "International wildlife conservation charity. Three trustees: senior HR and people leadership; legal (corporate, charity, governance, risk); communications and stakeholder engagement. Four board meetings a year in Jersey or remotely."
+      }
+    },
+    {
+      "id": "fb-unclear-nip-cancer",
+      "candidate": "london_surrey_nature",
+      "expect": {
+        "max": 5
+      },
+      "pending": "ASK Jane Doe: why was this a miss? Remote role, governance and strategy skills wanted; cause is breast cancer aftercare (mastectomy tattoos) rather than palliative care.",
+      "role": {
+        "role_title": "Trustee",
+        "charity_name": "The Nipple Innovation Project",
+        "location": "Remote, UK (Bradford area address)",
+        "description": "The UK's first mastectomy tattoo charity, providing free 3D nipple tattoos to people affected by breast cancer. Remote trustee role, 8-12 hours a month, 4-6 meetings a year. Skills: governance, strategic development and planning."
+      }
+    },
+    {
+      "id": "skills-fit-finance-education",
+      "candidate": "london_education_finance",
+      "expect": {
+        "min": 6
+      },
+      "from_feedback": "Guard for the strict skills rule (3 Nov 2026): when the skills asked for match, the role must still show.",
+      "role": {
+        "role_title": "Trustee (Finance)",
+        "charity_name": "Hackney Learning Trust Partners",
+        "location": "Hackney, London",
+        "description": "Education charity supporting schools in east London. We are looking for a trustee with finance and data experience to help oversee budgets and impact reporting. Meetings in Hackney, with an online option."
+      }
+    },
+    {
+      "id": "skills-generic-girls-sport",
+      "candidate": "london_girls_leader",
+      "expect": {
+        "min": 6
+      },
+      "from_feedback": "Guard for the strict skills rule: an advert naming no particular skills must not be capped.",
+      "role": {
+        "role_title": "Trustee",
+        "charity_name": "Girls Run London",
+        "location": "London (hybrid)",
+        "description": "Charity using sport to build confidence in teenage girls across London. We welcome experienced, thoughtful people to join our board; no particular professional background required. Hybrid meetings four times a year."
+      }
+    },
+    {
+      "id": "fb-coach-core-hr-fit",
+      "candidate": "london_hr_sport_youth",
+      "expect": {
+        "min": 7
+      },
+      "from_feedback": "Jane Doe (Nov 2026): Coach Core is a good match for an HR candidate; the matcher said it had no description because CharityJob listings were never read in full. Role text is the full advert as advert_reader now supplies it.",
+      "role": {
+        "role_title": "Trustee",
+        "charity_name": "Coach Core Foundation",
+        "location": "London",
+        "description": "[Listing summary]\nTrustee\n\n[Full advert]\nCoach Core Foundation trains young people from under-served communities as sports coaches through apprenticeships. We are recruiting a trustee with an HR and people focus. You will bring senior experience in human resources and people leadership, and help the board oversee our employment practices, wellbeing and culture as we grow. Board meetings are quarterly: a one-hour online update and a two-hour session in person at our central London office, with remote attendance possible. Around 12 extra hours a year for sub-committee work. Unpaid, expenses reimbursed. Three-year term."
+      }
+    },
+    {
+      "id": "fb-coach-core-finance-no",
+      "candidate": "london_education_finance",
+      "expect": {
+        "max": 4
+      },
+      "from_feedback": "Inverse of fb-coach-core-hr-fit: the advert names HR, a finance/data candidate doesn't bring it.",
+      "role": {
+        "role_title": "Trustee",
+        "charity_name": "Coach Core Foundation",
+        "location": "London",
+        "description": "[Listing summary]\nTrustee\n\n[Full advert]\nCoach Core Foundation trains young people from under-served communities as sports coaches through apprenticeships. We are recruiting a trustee with an HR and people focus. You will bring senior experience in human resources and people leadership, and help the board oversee our employment practices, wellbeing and culture as we grow. Board meetings are quarterly: a one-hour online update and a two-hour session in person at our central London office, with remote attendance possible. Around 12 extra hours a year for sub-committee work. Unpaid, expenses reimbursed. Three-year term."
+      }
+    },
+    {
+      "id": "thin-advert-not-high",
+      "candidate": "london_hr_sport_youth",
+      "expect": {
+        "max": 6
+      },
+      "from_feedback": "BESPOKE_RULE (11 Nov 2026): a title-only advert can't be judged, so it must not score high.",
+      "role": {
+        "role_title": "Trustee",
+        "charity_name": "Youth Sport Partnership",
+        "location": "London",
+        "description": ""
+      }
+    },
+    {
+      "id": "charity-live-hr-fit",
+      "kind": "charity",
+      "candidate": "london_hr_sport_youth",
+      "expect": {
+        "evidence": true,
+        "min": 7
+      },
+      "from_feedback": "Charity-websites bench (11 Nov 2026): a dated trustee appeal asking for exactly the candidate's skills, cause and city should be a strong match.",
+      "charity": {
+        "charity_name": "Kickstart Youth Sport",
+        "pages": [
+          {
+            "url": "https://kickstartyouthsport.org.uk",
+            "text": "Kickstart Youth Sport is a London charity using football, basketball and boxing to help 2,000 young people a year in Hackney, Tower Hamlets and Newham stay in education and into work."
+          },
+          {
+            "url": "https://kickstartyouthsport.org.uk/join-our-board",
+            "text": "Join our board. We are recruiting two new trustees this winter. We are especially keen to hear from people with senior HR and people leadership experience, as we grow from 40 to 70 staff and coaches and review our safeguarding and wellbeing policies. Board meetings are held six times a year in Hackney, with the option to join online. Closing date: 15 January 2027. To apply, send a CV and short statement to our Chair."
+          }
+        ]
+      }
+    },
+    {
+      "id": "charity-board-list-no-evidence",
+      "kind": "charity",
+      "candidate": "london_hr_sport_youth",
+      "expect": {
+        "evidence": false
+      },
+      "from_feedback": "Charity-websites bench (11 Nov 2026): a page that only lists the current trustees is not a vacancy.",
+      "charity": {
+        "charity_name": "Kickstart Youth Sport",
+        "pages": [
+          {
+            "url": "https://kickstartyouthsport.org.uk",
+            "text": "Kickstart Youth Sport is a London charity using football, basketball and boxing to help 2,000 young people a year in Hackney, Tower Hamlets and Newham stay in education and into work."
+          },
+          {
+            "url": "https://kickstartyouthsport.org.uk/our-trustees",
+            "text": "Our trustees. Chair: a former head teacher from Hackney. Treasurer: a chartered accountant. Trustees: a sports development officer, a solicitor, a youth worker and a marketing director. Our board meets six times a year to set strategy and oversee our work."
+          }
+        ]
+      }
+    },
+    {
+      "id": "charity-standing-invite-capped",
+      "kind": "charity",
+      "candidate": "london_hr_sport_youth",
+      "expect": {
+        "max": 6
+      },
+      "from_feedback": "Charity-websites bench (11 Nov 2026): a standing 'trustees are elected at our AGM' line with no current opening must cap at 6, however good the fit.",
+      "charity": {
+        "charity_name": "Kickstart Youth Sport",
+        "pages": [
+          {
+            "url": "https://kickstartyouthsport.org.uk",
+            "text": "Kickstart Youth Sport is a London charity using football, basketball and boxing to help 2,000 young people a year in Hackney, Tower Hamlets and Newham stay in education and into work."
+          },
+          {
+            "url": "https://kickstartyouthsport.org.uk/governance",
+            "text": "Governance. Kickstart Youth Sport is governed by a board of up to nine trustees, who are elected at our Annual General Meeting each September. Anyone interested in becoming a trustee in future is welcome to get in touch with the Chair."
+          }
+        ]
+      }
+    },
+    {
+      "id": "charity-expired-not-open",
+      "kind": "charity",
+      "candidate": "london_hr_sport_youth",
+      "expect": {
+        "not_open": true
+      },
+      "from_feedback": "Charity-websites bench (11 Nov 2026): an old trustee appeal whose closing date has passed must not come through as open.",
+      "charity": {
+        "charity_name": "Kickstart Youth Sport",
+        "pages": [
+          {
+            "url": "https://kickstartyouthsport.org.uk",
+            "text": "Kickstart Youth Sport is a London charity using football, basketball and boxing to help 2,000 young people a year in Hackney, Tower Hamlets and Newham stay in education and into work."
+          },
+          {
+            "url": "https://kickstartyouthsport.org.uk/news/trustee-recruitment-2025",
+            "text": "News, 2 June 2025. Trustee recruitment 2025. We are looking for new trustees with HR experience to join our board. Closing date: 30 September 2025."
+          }
+        ]
+      }
+    },
+    {
+      "id": "charity-cause-mismatch",
+      "kind": "charity",
+      "candidate": "london_hr_sport_youth",
+      "expect": {
+        "max": 5
+      },
+      "from_feedback": "Charity-websites bench (11 Nov 2026): a live HR trustee vacancy in London at an animal charity is the wrong cause, so cap 5.",
+      "charity": {
+        "charity_name": "Bow Animal Rescue",
+        "pages": [
+          {
+            "url": "https://bowanimalrescue.org.uk",
+            "text": "Bow Animal Rescue rehomes 600 cats and dogs a year from our centre in East London."
+          },
+          {
+            "url": "https://bowanimalrescue.org.uk/trustees-wanted",
+            "text": "Trustees wanted. We are recruiting a trustee with HR and people experience to support our growing staff team. Meetings are in Bow, East London, four times a year. Closing date: 31 January 2027."
+          }
+        ]
+      }
+    },
+    {
+      "id": "charity-skill-mismatch",
+      "kind": "charity",
+      "candidate": "london_hr_sport_youth",
+      "expect": {
+        "max": 4
+      },
+      "from_feedback": "Charity-websites bench (11 Nov 2026): right cause and city, but the vacancy is for a qualified accountant to be treasurer, which the candidate isn't (skills cap 4).",
+      "charity": {
+        "charity_name": "Kickstart Youth Sport",
+        "pages": [
+          {
+            "url": "https://kickstartyouthsport.org.uk",
+            "text": "Kickstart Youth Sport is a London charity using football, basketball and boxing to help 2,000 young people a year in Hackney, Tower Hamlets and Newham stay in education and into work."
+          },
+          {
+            "url": "https://kickstartyouthsport.org.uk/treasurer",
+            "text": "Become our Treasurer. We are seeking a trustee to take on the role of Treasurer. You will be a qualified accountant (ACA, ACCA or CIMA) with experience of charity finance and audit, able to lead our finance committee. Meetings in Hackney. Closing date: 20 January 2027."
+          }
+        ]
+      }
+    },
+    {
+      "id": "charity-geo-in-person-far",
+      "kind": "charity",
+      "candidate": "london_hr_sport_youth",
+      "expect": {
+        "max": 3
+      },
+      "from_feedback": "Charity-websites bench (11 Nov 2026): a London-only candidate, and the board meets in person in Newcastle with no remote option (geography cap 3).",
+      "charity": {
+        "charity_name": "Tyneside Youth Sport",
+        "pages": [
+          {
+            "url": "https://tynesideyouthsport.org.uk",
+            "text": "Tyneside Youth Sport runs football and athletics clubs for young people across Newcastle and Gateshead."
+          },
+          {
+            "url": "https://tynesideyouthsport.org.uk/trustees",
+            "text": "We are recruiting trustees, particularly with HR and people experience. Trustees must attend board meetings in person at our Newcastle office every month; we do not offer remote attendance. Closing date: 28 February 2027."
+          }
+        ]
+      }
+    }
+  ]
+}

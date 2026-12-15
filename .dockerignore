@@ -1,0 +1,68 @@
+# Files NOT to ship into the backend Docker image. Speeds up the
+# build context upload and keeps secrets / build artefacts out of
+# the image.
+
+# Version control
+.git
+.gitignore
+.github
+
+# Python virtualenv / cache
+venv
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache
+.ruff_cache
+*.egg-info
+
+# Tests are not needed in the runtime image
+backend/tests
+
+# Frontend tree — separate Fly app, separate Dockerfile
+frontend
+node_modules
+
+# Local outputs (volumes in production — never baked into image)
+outputs
+*.sqlite
+*.sqlite3
+*.zip
+*.log
+
+# Charity register data — selectively include the 3 JSONs + oscr/ccni
+# folders that filter_charities needs. Skip the trustee + annual
+# return JSONs (276MB + 609MB) to keep image manageable.
+# Adds ~1.1GB to the image; final size ~1.7GB.
+#
+# Gotcha (15 May 2026 launch day): `!data/raw` alone includes the
+# directory NAME but Docker may not recurse to its contents. Use
+# `!data/raw/**` for the recursive include, THEN exclude the
+# specific files we don't want by name.
+data
+!data/raw
+!data/raw/**
+data/raw/publicextract.charity_trustee.json
+data/raw/publicextract.charity_annual_return_history.json
+# Global *.csv exclusion (kept for safety: blocks any stray CSVs
+# elsewhere in the repo from getting baked in). The recursive
+# include above already re-allows CSVs under data/raw.
+*.csv
+!data/raw/**/*.csv
+
+# Editor / OS junk
+.vscode
+.idea
+.DS_Store
+Thumbs.db
+
+# Local env files — secrets come from Fly's secrets store in prod
+.env
+.env.local
+.env.example
+
+# Markdown / docs not needed at runtime
+docs
+BUILD_LOG.md
+CLAUDE.md

@@ -1,0 +1,114 @@
+# Project metadata + tool configuration.
+#
+# This is the modern Python convention; tools (pytest, ruff, mypy etc)
+# all read their config from here so we don't have a setup.cfg /
+# pytest.ini / .ruff.toml zoo cluttering the project root.
+
+[project]
+name = "trustee-matcher"
+version = "0.1.0"
+description = "AI-assisted trustee role matcher for Trustees Unlimited's Step on Board programme."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Proprietary" }
+authors = [
+    { name = "Eoin Joseph" },
+]
+keywords = ["trustee", "charity", "matching", "ai", "anthropic"]
+
+# Direct runtime dependencies — kept in sync with requirements.txt.
+# pyproject.toml is the source of truth; requirements.txt is a
+# convenience for `pip install -r`.
+dependencies = [
+    # M0 matcher
+    "httpx>=0.28,<0.29",
+    "beautifulsoup4>=4.12,<5",
+    "pandas>=2.2,<4",
+    "anthropic>=0.97,<1",
+    "python-dotenv>=1.2,<2",
+    # M1 web app
+    "fastapi>=0.115,<1",
+    "uvicorn[standard]>=0.32,<1",
+    "itsdangerous>=2.2,<3",
+    "pydantic[email]>=2.9,<3",
+    "python-multipart>=0.0.20,<1",
+    # M1.1 — persistence layer.
+    # SQLAlchemy 2.x is the ORM; Alembic handles schema migrations.
+    # Local dev uses SQLite (no extra driver needed — stdlib sqlite3);
+    # production is Postgres on Fly via the psycopg binary driver
+    # (psycopg[binary] avoids needing libpq-dev at install time).
+    "SQLAlchemy>=2.0,<3",
+    "alembic>=1.13,<2",
+    "psycopg[binary]>=3.2,<4",
+]
+
+[project.optional-dependencies]
+# Install with: pip install -e ".[dev]"
+dev = [
+    "pytest>=8,<9",
+    "ruff>=0.5,<1",
+    # Playwright is used by the SPA scrapers (mynewterm_scraper.py,
+    # times_appointments_scraper.py, civil_society_scraper.py) to
+    # render JavaScript-rendered job boards into HTML we can parse.
+    # After pip install you must also run:
+    #     python -m playwright install chromium
+    # to download the headless Chromium binary (~150 MB). See
+    # docs/deploy.md for Fly.io Dockerfile changes needed.
+    "playwright>=1.40,<2",
+]
+
+# ---------------------------------------------------------
+# Build / packaging configuration
+# ---------------------------------------------------------
+# Tell setuptools where our Python packages live. Without this it
+# tries to auto-discover and gets confused by sibling top-level
+# directories (data/, outputs/, docs/, .github/) — those aren't
+# Python code but it doesn't know that without help.
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["backend"]
+include = ["app*"]
+exclude = ["tests*"]
+
+
+# ---------------------------------------------------------
+# Tool configuration
+# ---------------------------------------------------------
+
+[tool.pytest.ini_options]
+# Tests live in backend/tests/ and import from two places:
+# - matcher modules (`from scraper_utils import ...`) via backend/app/matcher
+# - web-app modules (`from app.core.auth import ...`) via backend
+# Both paths on pythonpath lets each test file import what it needs without
+# any sys.path manipulation in the test files themselves.
+testpaths = ["backend/tests"]
+pythonpath = ["backend", "backend/app/matcher"]
+addopts = "-v --tb=short"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = [
+    "venv",
+    "data",
+    "outputs",
+]
+
+[tool.ruff.lint]
+# Sensible defaults — pyflakes (F), pycodestyle (E/W), isort (I),
+# bug-prone patterns (B). Not draconian; we want the linter to flag
+# real issues rather than nitpick style.
+select = ["E", "W", "F", "I", "B"]
+ignore = [
+    "E501",  # line length — handled by formatter, not the linter
+    "B008",  # function calls in defaults — fine for our usage
+]
+
+[tool.ruff.lint.per-file-ignores]
+# Tests can be a bit looser — fixtures intentionally have unused args,
+# imports get used reflectively, etc.
+"backend/tests/*" = ["B"]

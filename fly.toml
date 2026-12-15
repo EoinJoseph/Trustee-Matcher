@@ -1,0 +1,108 @@
+# Trustee Matcher backend — Fly.io app config.
+#
+# Deploy from the project root:
+#     fly deploy
+#
+# First-time setup: see docs/deploy.md.
+#
+# The frontend has its own fly.toml under `frontend/` — deployed
+# separately as a sibling Fly app pointing at this one's internal URL.
+
+# Production app name (created 15 May 2026). `trustee-matcher-backend`
+# was taken globally on Fly so we landed on `step-on-board-api`
+# (frontend is `step-on-board`). See docs/deploy.md for naming.
+app = "step-on-board-api"
+
+# London region for GDPR data residency. The frontend should sit
+# in the same region so internal traffic doesn't go transatlantic.
+primary_region = "lhr"
+
+[build]
+  dockerfile = "Dockerfile"
+
+# Run migrations on every deploy in a one-shot release VM. The deploy
+# fails if migrations fail, before the new app code goes live — much
+# safer than running `alembic upgrade head` on container start
+# (which would leave a half-migrated DB if the new code crashed).
+[deploy]
+  release_command = "alembic upgrade head"
+
+[env]
+  # Public-ish defaults. Secrets (API keys, MAGIC_LINK_SECRET, etc.)
+  # are set with `fly secrets set` — see docs/deploy.md.
+  PORT = "8000"
+
+# HTTP service. Fly terminates TLS at its edge; the container only
+# speaks plain HTTP on 8000.
+[[services]]
+  internal_port = 8000
+  protocol = "tcp"
+  # Always-on for production. Cold-start of a Python app with full
+  # dependencies + Postgres connection pool warm-up can take 5-15s,
+  # which is long enough for the frontend's HTTP client to time out
+  # mid-request and return a generic 500 to the researcher. Saw
+  # this on 15 May 2026 launch day: machine auto-stopped after
+  # ~5 min idle, next magic-link click hit a stopped machine and
+  # returned API 500. min_machines_running = 1 keeps a warm machine
+  # ready so researcher clicks always feel instant. Cost difference
+  # is ~£3/month — trivial vs the UX cost of researchers seeing
+  # 500s on their first click of the day.
+  auto_stop_machines = false
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[services.ports]]
+    port = 80
+    handlers = ["http"]
+    force_https = true
+
+  [[services.ports]]
+    port = 443
+    handlers = ["tls", "http"]
+
+  # Healthcheck pokes /api/health on a regular interval — Fly only
+  # routes traffic to a machine when its checks pass.
+  [[services.http_checks]]
+    interval = "15s"
+    timeout = "2s"
+    grace_period = "10s"
+    method = "get"
+    path = "/api/health"
+
+# Persistent volume for the matches CSV (and the dev SQLite if used).
+# Once Fly Postgres is attached, the SQLite file becomes unused —
+# the volume just hosts the matches CSV until M1.2/M1.3 lifts the
+# rows into the database.
+[mounts]
+  source = "trustee_matcher_data"
+  destination = "/app/outputs"
+
+[[vm]]
+  # shared-cpu-1x / 2GB. Reverted from 4GB on 19 Jun 2026 once it
+  # became clear the 4GB rationale was obsolete.
+  #
+  # History:
+  # - 15 May 2026: bumped to shared-cpu-2x / 4GB because the legacy
+  #   pandas CCEW load spiked to ~1.7 GiB per pipeline. Two concurrent
+  #   unadvertised runs would OOM a 2GB VM.
+  # - 19-20 May 2026: task #96 (CCEW into Postgres) shipped — CCEW
+  #   filtering moved off pandas and into SQL. Per-pipeline memory
+  #   dropped from ~1.7 GiB to ~50 MB for CCEW.
+  # - 19 Jun 2026: task #132 — verified OSCR + CCNI loaders are the
+  #   only remaining pandas paths and they're tiny (~30 MB + ~15 MB).
+  #   Realistic single-run peak is ~650 MB; two concurrent peaks
+  #   around ~1 GB. 2GB has comfortable headroom. Saves ~£7/mo vs
+  #   the 4GB spec.
+  #
+  # If memory pressure shows up in Fly metrics, scale back via:
+  #     fly scale vm shared-cpu-2x --memory 4096 -a step-on-board-api
+  # AND update this block to match (CLI changes do not survive the
+  # next `fly deploy` — burned 3 hours on 15 May 2026 launch day
+  # learning this the hard way).
+  #
+  # If OSCR + CCNI ever move into Postgres too (task #136), the
+  # pandas paths disappear entirely — but shared-cpu-1x maxes at
+  # 2GB anyway, so any further downsizing would mean dropping to
+  # 1GB which isn't worth the £2/mo savings vs the OOM risk.
+  size = "shared-cpu-1x"
+  memory = "2048mb"

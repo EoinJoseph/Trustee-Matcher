@@ -1,0 +1,110 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-display: "Schibsted Grotesk";
+    --font-sans: "Hanken Grotesk";
+    --font-mono: "IBM Plex Mono";
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-tu-mist text-tu-ink font-sans antialiased;
+    font-feature-settings: "ss01";
+  }
+  h1 {
+    @apply font-display text-3xl font-bold tracking-[-0.02em] md:text-[2.75rem] md:leading-[1.1];
+    text-wrap: balance;
+  }
+  h2 {
+    @apply font-display text-xl font-bold tracking-[-0.01em];
+    text-wrap: balance;
+  }
+  h3 {
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 2px solid theme("colors.tu.focus");
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: theme("colors.tu.wash");
+    color: theme("colors.tu.ink");
+  }
+  input::placeholder,
+  textarea::placeholder {
+    color: theme("colors.tu.subtle");
+  }
+}
+
+@layer components {
+  /* Buttons — names match the design system's Button component. */
+  .btn {
+    @apply inline-flex h-10 items-center justify-center gap-2 rounded-[10px] border border-transparent px-4 text-sm font-semibold transition-colors duration-150 ease-out disabled:cursor-not-allowed disabled:opacity-45;
+  }
+  .btn-primary {
+    @apply btn bg-tu-yellow text-tu-ink hover:bg-tu-yellowDark;
+  }
+  .btn-secondary {
+    @apply btn border-tu-lineStrong bg-white text-tu-ink hover:bg-tu-sunken;
+  }
+  .btn-ghost {
+    @apply btn bg-transparent text-tu-ink hover:bg-tu-sunken;
+  }
+  .btn-danger {
+    @apply btn border-tu-lineStrong bg-white text-tu-danger hover:bg-tu-dangerWash;
+  }
+  .btn-sm {
+    @apply h-8 rounded-md px-3 text-[13px];
+  }
+  /* Surfaces */
+  .card {
+    @apply rounded-card border border-tu-line bg-white shadow-raised;
+  }
+  .eyebrow {
+    @apply text-[11px] font-semibold uppercase leading-4 tracking-[0.08em] text-tu-slate;
+  }
+  .data {
+    @apply font-mono text-xs font-medium tabular-nums;
+  }
+  /* Chips */
+  .chip {
+    @apply inline-flex items-center gap-1 whitespace-nowrap rounded-md bg-tu-sunken px-2 py-0.5 text-xs font-semibold leading-[18px] text-tu-slate;
+  }
+  .chip-success {
+    @apply chip bg-tu-successWash text-tu-success;
+  }
+  .chip-warning {
+    @apply chip bg-tu-warningWash text-tu-warning;
+  }
+  .chip-danger {
+    @apply chip bg-tu-dangerWash text-tu-danger;
+  }
+  .chip-brand {
+    @apply chip bg-tu-wash text-tu-onWash;
+  }
+  .chip-dot {
+    @apply h-1.5 w-1.5 rounded-full bg-current;
+  }
+  /* Indeterminate progress bar */
+  .progress-indeterminate {
+    @apply relative h-1 overflow-hidden rounded bg-tu-sunken;
+  }
+  .progress-indeterminate::after {
+    content: "";
+    @apply absolute inset-y-0 left-0 w-2/5 rounded bg-tu-yellow animate-bar-slide;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

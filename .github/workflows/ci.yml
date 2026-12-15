@@ -1,0 +1,46 @@
+name: CI
+
+# Runs the test suite + linter on every push and PR. Lightweight by
+# design — no network calls in the tests, so each run is sub-second
+# pytest plus a few seconds of dependency install.
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install dependencies
+        # Python deps from pyproject.toml's [dev] extra, plus the
+        # Chromium binary used by Playwright (SPA scrapers:
+        # mynewterm, times_appointments, civil_society). The
+        # browser binary is cached by setup-python's pip cache
+        # alongside the pip wheels after the first CI run.
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+          python -m playwright install chromium
+
+      - name: Lint
+        # Linter scope is configured in pyproject.toml ([tool.ruff]):
+        # all .py files at the repo root, with venv/data/outputs excluded.
+        run: ruff check .
+
+      - name: Test
+        # Pytest discovers tests via [tool.pytest.ini_options].testpaths
+        # in pyproject.toml — no need to repeat the path here.
+        run: pytest

@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<!--
+  Source of the Trustee Matcher tour video (27 Nov 2026).
+  Every frame is drawn from window.setTime(t); render.js films it with
+  Playwright and encodes public/tour/trustee-matcher-tour.mp4.
+  All names and figures are invented examples.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Trustee Matcher tour</title>
+<style>
+@font-face { font-family: "Schibsted Grotesk"; font-weight: 700; src: url(../node_modules/@fontsource/schibsted-grotesk/files/schibsted-grotesk-latin-700-normal.woff2); }
+@font-face { font-family: "Schibsted Grotesk"; font-weight: 800; src: url(../node_modules/@fontsource/schibsted-grotesk/files/schibsted-grotesk-latin-800-normal.woff2); }
+@font-face { font-family: "Hanken Grotesk"; font-weight: 400; src: url(../node_modules/@fontsource/hanken-grotesk/files/hanken-grotesk-latin-400-normal.woff2); }
+@font-face { font-family: "Hanken Grotesk"; font-weight: 500; src: url(../node_modules/@fontsource/hanken-grotesk/files/hanken-grotesk-latin-500-normal.woff2); }
+@font-face { font-family: "Hanken Grotesk"; font-weight: 600; src: url(../node_modules/@fontsource/hanken-grotesk/files/hanken-grotesk-latin-600-normal.woff2); }
+@font-face { font-family: "Hanken Grotesk"; font-weight: 700; src: url(../node_modules/@fontsource/hanken-grotesk/files/hanken-grotesk-latin-700-normal.woff2); }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 500; src: url(../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2); }
+
+:root {
+  --yellow: #FECF05; --ink: #111110; --slate: #5C5B55; --subtle: #6F6E67;
+  --mist: #F7F7F4; --sunken: #EFEFEA; --line: #E3E2DC; --lineStrong: #8C8B83;
+  --wash: #FFF6CC; --onWash: #4A3B00; --onNight: #F4F3EE; --onNightMuted: #A8A79F;
+  --success: #1E6B45; --successWash: #E3F3EA;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1280px; height: 720px; overflow: hidden; background: var(--mist); }
+body { font-family: "Hanken Grotesk", sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; position: relative; }
+.display { font-family: "Schibsted Grotesk", sans-serif; }
+.mono { font-family: "IBM Plex Mono", monospace; }
+
+/* chrome */
+#top { position: absolute; inset: 0 0 auto 0; height: 56px; background: var(--ink); display: flex; align-items: center; padding: 0 28px; z-index: 20; }
+#top .brand { display: flex; align-items: center; gap: 10px; color: #fff; font: 800 17px "Schibsted Grotesk"; }
+#top .brand img { width: 32px; height: 32px; border-radius: 50%; }
+#label { position: absolute; left: 50%; transform: translateX(-50%); color: var(--onNightMuted); font-size: 13px; font-weight: 600; letter-spacing: .02em; }
+#dots { margin-left: auto; display: flex; gap: 6px; }
+#dots i { width: 7px; height: 7px; border-radius: 50%; background: #4a4944; display: block; }
+#dots i.on { background: var(--yellow); width: 18px; border-radius: 4px; }
+#caption { position: absolute; left: 50%; bottom: 46px; transform: translateX(-50%); max-width: 860px; background: var(--ink); color: #fff; font-size: 20px; line-height: 1.4; font-weight: 500; text-align: center; padding: 12px 22px; border-radius: 12px; z-index: 30; box-shadow: 0 8px 30px rgba(0,0,0,.18); }
+#foot { position: absolute; bottom: 14px; left: 0; right: 0; text-align: center; font-size: 11px; color: var(--subtle); z-index: 30; }
+#progress { position: absolute; left: 0; bottom: 0; height: 4px; background: var(--yellow); z-index: 30; }
+#cursor { position: absolute; z-index: 40; width: 26px; height: 26px; pointer-events: none; }
+#ring { position: absolute; z-index: 39; width: 44px; height: 44px; border-radius: 50%; border: 3px solid var(--yellow); pointer-events: none; opacity: 0; }
+
+.scene { position: absolute; inset: 56px 0 0 0; opacity: 0; }
+.center { display: flex; flex-direction: column; align-items: center; }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 1px 2px rgba(17,17,16,.04), 0 6px 20px rgba(17,17,16,.06); }
+.eyebrow { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--slate); }
+.btn { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 20px; border-radius: 10px; font-weight: 700; font-size: 15px; border: 1px solid transparent; }
+.btn-primary { background: var(--yellow); color: var(--ink); }
+.btn-ghost { border-color: rgba(255,255,255,.35); color: #fff; }
+.btn-secondary { background: #fff; border-color: var(--lineStrong); color: var(--ink); }
+.chip { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: var(--sunken); color: var(--ink); }
+.chip-brand { background: var(--wash); color: var(--onWash); }
+.chip-success { background: var(--successWash); color: var(--success); }
+.field { margin-bottom: 14px; }
+.field .eyebrow { margin-bottom: 6px; }
+.input { border: 1px solid var(--lineStrong); border-radius: 10px; height: 44px; padding: 0 14px; display: flex; align-items: center; font-size: 16px; background: #fff; }
+.caret::after { content: ""; display: inline-block; width: 2px; height: 18px; background: var(--ink); margin-left: 1px; vertical-align: -3px; }
+.hl { position: absolute; border: 3px solid var(--yellow); border-radius: 14px; box-shadow: 0 0 0 6px rgba(254,207,5,.18); }
+.ringwrap { position: relative; width: 64px; height: 64px; flex: none; }
+.ringwrap svg { width: 64px; height: 64px; transform: rotate(-90deg); }
+.ringwrap .num { position: absolute; inset: 0; display: grid; place-items: center; font: 800 17px "Schibsted Grotesk"; }
+.match { display: flex; gap: 18px; align-items: center; padding: 18px 22px; }
+.match h4 { font: 700 20px "Schibsted Grotesk"; }
+.match .meta { color: var(--slate); font-size: 15px; margin-top: 3px; }
+.tabs { display: flex; gap: 28px; border-bottom: 1px solid var(--line); margin-bottom: 18px; }
+.tabs div { padding: 0 0 10px; font-weight: 600; font-size: 16px; color: var(--slate); border-bottom: 3px solid transparent; }
+.tabs div.on { color: var(--ink); border-color: var(--yellow); }
+.count { font-size: 12px; background: var(--sunken); border-radius: 999px; padding: 2px 8px; margin-left: 6px; color: var(--slate); }
+.av { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font: 800 14px "Schibsted Grotesk"; flex: none; }
+.quote { border-left: 3px solid var(--yellow); padding: 6px 0 6px 12px; font-size: 16px; color: var(--ink); margin-top: 8px; font-style: italic; }
+.icon-btn { width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--line); display: grid; place-items: center; position: relative; }
+</style>
+</head>
+<body>
+
+<div id="top">
+  <div class="brand"><img src="../public/logo.jpg" alt="">Trustee Matcher</div>
+  <div id="label"></div>
+  <div id="dots"></div>
+</div>
+
+<!-- 1 Welcome -->
+<section class="scene" id="s1">
+  <div class="center" style="padding-top:120px">
+    <img src="../public/logo.jpg" alt="" data-in="0.2" style="width:96px;height:96px;border-radius:50%;box-shadow:0 8px 30px rgba(0,0,0,.12)">
+    <h1 class="display" data-in="0.6" style="font-size:60px;font-weight:800;margin-top:26px;letter-spacing:-.02em">Trustee Matcher</h1>
+    <p data-in="1.1" style="font-size:24px;color:var(--slate);margin-top:10px">Trustee roles that fit each candidate, <span style="position:relative;color:var(--ink);font-weight:600"><span data-sweep="1.8" style="position:absolute;left:-4px;right:-4px;bottom:2px;height:12px;background:var(--yellow);z-index:-1;transform-origin:left"></span>found in minutes.</span></p>
+  </div>
+</section>
+
+<!-- 2 Home -->
+<section class="scene" id="s2">
+  <div style="position:absolute;left:90px;right:90px;top:40px;height:400px;background:var(--ink);border-radius:22px;overflow:hidden;color:#fff" data-in="0.1">
+    <div style="position:absolute;right:-90px;top:-170px;width:420px;height:420px;border-radius:50%;background:var(--yellow)"></div>
+    <div style="padding:40px 48px">
+      <div class="eyebrow" style="color:var(--onNightMuted)">Friday 27 November</div>
+      <div class="display" style="font-size:44px;font-weight:800;margin-top:10px">Good morning, Jane</div>
+      <div style="display:flex;gap:12px;margin-top:24px">
+        <span class="btn btn-primary" id="s2new">New candidate</span>
+        <span class="btn btn-ghost">New organisation</span>
+      </div>
+    </div>
+    <div style="position:absolute;left:48px;right:48px;bottom:34px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px">
+      <div><div class="display" style="font-size:38px;font-weight:800" data-count="1.2,1.2,3">0</div><div class="eyebrow" style="color:var(--onNightMuted)">Active candidates</div></div>
+      <div><div class="display" style="font-size:38px;font-weight:800" data-count="1.3,1.2,2">0</div><div class="eyebrow" style="color:var(--onNightMuted)">Organisations</div></div>
+      <div><div class="display" style="font-size:38px;font-weight:800" data-count="1.4,1.6,1516">0</div><div class="eyebrow" style="color:var(--onNightMuted)">Open roles tracked</div></div>
+      <div><div class="display" style="font-size:38px;font-weight:800" data-count="1.5,1.2,24">0</div><div class="eyebrow" style="color:var(--onNightMuted)">Recruiter websites live</div></div>
+    </div>
+  </div>
+  <div class="hl" data-in="4.0" style="left:122px;top:328px;width:1036px;height:96px"></div>
+</section>
+
+<!-- 3 Organisations -->
+<section class="scene" id="s3">
+  <div class="card" data-in="0.1" style="position:absolute;left:150px;top:80px;width:470px;padding:30px">
+    <div class="display" style="font-size:24px;font-weight:800;margin-bottom:18px">New organisation</div>
+    <div class="field"><div class="eyebrow">Name</div><div class="input"><span data-type="0.8,1.4" data-text="Northbridge Partners"></span></div></div>
+    <div class="field"><div class="eyebrow">Colour</div>
+      <div style="display:flex;gap:10px">
+        <span id="s3sw" style="width:30px;height:30px;border-radius:50%;background:#2F5BD3;position:relative"><span data-in="2.7" style="position:absolute;inset:-5px;border:3px solid var(--ink);border-radius:50%"></span></span>
+        <span style="width:30px;height:30px;border-radius:50%;background:#1E6B45"></span>
+        <span style="width:30px;height:30px;border-radius:50%;background:#C2410C"></span>
+        <span style="width:30px;height:30px;border-radius:50%;background:#7C3AED"></span>
+        <span style="width:30px;height:30px;border-radius:50%;background:#FECF05"></span>
+      </div>
+    </div>
+    <span class="btn btn-primary" id="s3create" data-press="3.4" style="margin-top:8px">Create organisation</span>
+  </div>
+  <div class="card" data-in="0.3" style="position:absolute;left:660px;top:80px;width:470px;padding:26px">
+    <div class="display" style="font-size:20px;font-weight:800;margin-bottom:10px">Organisations</div>
+    <div data-in="3.7" style="display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)">
+      <div class="av" style="background:#2F5BD3;color:#fff">NP</div>
+      <div><div style="font-weight:700">Northbridge Partners</div><div style="color:var(--slate);font-size:13px">0 candidates</div></div>
+      <span class="chip chip-brand" style="margin-left:auto">New</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)">
+      <div class="av" style="background:#1E6B45;color:#fff">HC</div>
+      <div><div style="font-weight:700">Harbour &amp; Co</div><div style="color:var(--slate);font-size:13px">2 candidates</div></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:12px;padding:12px 0">
+      <div class="av" style="background:#C2410C;color:#fff">AL</div>
+      <div><div style="font-weight:700">Ashdown Legal</div><div style="color:var(--slate);font-size:13px">1 candidate</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 Brief -->
+<section class="scene" id="s4">
+  <div class="card" data-in="0.1" style="position:absolute;left:150px;top:28px;width:620px;padding:26px 28px">
+    <div class="display" style="font-size:24px;font-weight:800;margin-bottom:16px">New candidate</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+      <div class="field"><div class="eyebrow">Name</div><div class="input"><span data-type="0.6,0.9" data-text="Alex Morgan"></span></div></div>
+      <div class="field"><div class="eyebrow">Organisation</div><div class="input"><span style="width:10px;height:10px;border-radius:50%;background:#2F5BD3;margin-right:8px"></span>Northbridge Partners</div></div>
+    </div>
+    <div class="field"><div class="eyebrow">Causes / interests</div>
+      <div class="input" style="gap:8px"><span class="chip" data-in="1.7">young people</span><span class="chip" data-in="2.0">sport</span><span class="chip" data-in="2.3">education</span></div></div>
+    <div class="field"><div class="eyebrow">Skills</div><div class="input"><span data-type="2.7,1.6" data-text="HR and people leadership, employment law"></span></div></div>
+    <div class="field"><div class="eyebrow">Locations they want roles</div><div class="input"><span data-type="4.4,0.6" data-text="London"></span></div></div>
+    <div data-in="5.6" style="background:var(--wash);border-radius:12px;padding:12px 16px;color:var(--onWash)">
+      <div class="eyebrow" style="color:var(--onWash)">Strict criteria</div>
+      <div style="font-size:15px;margin-top:4px"><span data-type="6.0,1.4" data-text="Board must meet in London or online"></span></div>
+    </div>
+  </div>
+  <div class="card" data-in="0.5" style="position:absolute;left:800px;top:28px;width:330px;padding:22px;background:var(--sunken);box-shadow:none">
+    <div class="eyebrow">Writing a good brief</div>
+    <ul style="margin-top:10px;padding-left:18px;font-size:15px;line-height:1.55;color:var(--slate)">
+      <li>Name the causes they care about most.</li>
+      <li>List specific skills, not just a job title.</li>
+      <li>Say where they can travel to.</li>
+      <li>Strict criteria are rules every role must meet.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 5 Recruiter websites -->
+<section class="scene" id="s5">
+  <div style="position:absolute;left:140px;right:140px;top:46px">
+    <div data-in="0.1" style="display:flex;align-items:baseline;gap:12px;margin-bottom:14px"><span class="display" style="font-size:30px;font-weight:800">Alex Morgan</span><span class="chip" style="background:#2F5BD3;color:#fff">Northbridge Partners</span></div>
+    <div class="tabs" data-in="0.2"><div class="on">Recruiter websites<span class="count">44</span></div><div>Charity websites</div></div>
+    <div class="card match" data-in="0.7" style="margin-bottom:12px">
+      <div class="ringwrap" data-ring="1.0,92"></div>
+      <div style="flex:1"><h4>Trustee, HR and people</h4><div class="meta">Youth Sport Collective · London</div></div>
+      <span class="chip chip-brand">Closes 15 Jan</span>
+    </div>
+    <div class="card match" data-in="1.1" style="margin-bottom:12px">
+      <div class="ringwrap" data-ring="1.4,84"></div>
+      <div style="flex:1"><h4>Board member</h4><div class="meta">City Futures Trust · London or online</div></div>
+      <span class="chip chip-brand">Closes 22 Jan</span>
+    </div>
+    <div class="card match" data-in="1.5">
+      <div class="ringwrap" data-ring="1.8,71"></div>
+      <div style="flex:1"><h4>Trustee</h4><div class="meta">Riverside Learning Foundation · Hackney</div></div>
+      <span class="chip chip-brand">Closes 3 Feb</span>
+    </div>
+  </div>
+</section>
+
+<!-- 6 Why it matched -->
+<section class="scene" id="s6">
+  <div class="card" data-in="0.1" style="position:absolute;left:170px;right:170px;top:80px;padding:32px 36px">
+    <div style="display:flex;gap:20px;align-items:center">
+      <div class="ringwrap" data-ring="0.2,92"></div>
+      <div style="flex:1"><h4 class="display" style="font-size:24px;font-weight:800">Trustee, HR and people</h4><div style="color:var(--slate);margin-top:3px">Youth Sport Collective · London · Closes 15 Jan</div></div>
+    </div>
+    <div class="eyebrow" style="margin-top:22px" data-in="0.6">Why it matched</div>
+    <p data-in="0.8" style="font-size:20px;line-height:1.55;margin-top:6px">The charity wants a trustee with senior HR experience to support its growing staff team. Alex's people leadership fits that exactly, the cause is youth sport, and the board meets in London.</p>
+    <div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap">
+      <span class="chip chip-success" data-in="2.0">✓ Cause</span>
+      <span class="chip chip-success" data-in="2.4">✓ Skills the charity asks for</span>
+      <span class="chip chip-success" data-in="2.8">✓ Location</span>
+      <span class="chip chip-success" data-in="3.2">✓ Strict criteria</span>
+    </div>
+  </div>
+</section>
+
+<!-- 7 Charity websites -->
+<section class="scene" id="s7">
+  <div style="position:absolute;left:140px;right:140px;top:46px">
+    <div style="display:flex;align-items:baseline;gap:12px;margin-bottom:14px"><span class="display" style="font-size:30px;font-weight:800">Alex Morgan</span><span class="chip" style="background:#2F5BD3;color:#fff">Northbridge Partners</span></div>
+    <div class="tabs"><div>Recruiter websites<span class="count">44</span></div><div class="on">Charity websites</div></div>
+    <div class="card" data-out="2.3" style="padding:22px 26px;position:absolute;left:0;right:0;top:110px">
+      <div style="font-weight:700;font-size:17px">No charity website matches yet</div>
+      <div style="color:var(--slate);margin-top:6px">Search the charity registers, then read each charity's own website for a trustee vacancy.</div>
+      <span class="btn btn-primary" id="s7run" data-press="1.3" style="margin-top:14px">Run charity websites match</span>
+      <div data-in="1.6" style="margin-top:14px;height:6px;background:var(--sunken);border-radius:3px;overflow:hidden"><div data-bar="1.6,0.8" style="height:100%;background:var(--yellow)"></div></div>
+    </div>
+    <div style="position:absolute;left:0;right:0;top:110px">
+      <div class="card match" data-in="2.6" style="margin-bottom:12px;align-items:flex-start">
+        <div class="ringwrap" data-ring="2.8,88"></div>
+        <div style="flex:1"><h4>Hackney Youth Boxing Club</h4><div class="meta">Charity website · Hackney</div>
+          <div class="quote"><span data-mark="4.6">“We are looking for two new trustees, especially with HR experience.”</span></div></div>
+        <span class="chip chip-success">Live vacancy</span>
+      </div>
+      <div class="card match" data-in="3.0" style="align-items:flex-start">
+        <div class="ringwrap" data-ring="3.2,76"></div>
+        <div style="flex:1"><h4>East London Sports Trust</h4><div class="meta">Charity website · Newham</div>
+          <div class="quote"><span data-mark="5.2">“Trustee applications are open until 31 January.”</span></div></div>
+        <span class="chip chip-success">Live vacancy</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 Shortlist and feedback -->
+<section class="scene" id="s8">
+  <div style="position:absolute;left:110px;width:340px;top:80px">
+    <div class="card" data-in="0.1" style="padding:22px">
+      <div style="display:flex;justify-content:space-between;align-items:center"><span class="display" style="font-size:22px;font-weight:800">Shortlist</span>
+        <span class="chip"><span id="s8count">0 roles</span></span></div>
+      <div style="margin-top:14px;min-height:64px">
+        <div data-in="1.9" style="background:var(--sunken);border-radius:10px;padding:10px 12px"><div style="font-weight:700">Trustee, HR and people</div><div style="font-size:13px;color:var(--slate)">Youth Sport Collective</div></div>
+      </div>
+    </div>
+  </div>
+  <div style="position:absolute;left:480px;right:110px;top:80px">
+    <div class="card match" data-in="0.2" style="margin-bottom:12px">
+      <div class="ringwrap" data-ring="0.3,92"></div>
+      <div style="flex:1"><h4>Trustee, HR and people</h4><div class="meta">Youth Sport Collective · London</div></div>
+      <div class="icon-btn" id="s8star"><svg width="20" height="20" viewBox="0 0 24 24"><path id="s8starpath" d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z" fill="none" stroke="#111110" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+      <div class="icon-btn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111110" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 15v4a3 3 0 003 3l4-9V2H5.7a2 2 0 00-2 1.7l-1.4 9A2 2 0 004.3 15z"/><path d="M17 2h3a2 2 0 012 2v7a2 2 0 01-2 2h-3"/></svg></div>
+    </div>
+    <div class="card match" data-in="0.4">
+      <div class="ringwrap" data-ring="0.5,64"></div>
+      <div style="flex:1"><h4>Trustee</h4><div class="meta">Coastal Arts Trust · Brighton, in person</div></div>
+      <div class="icon-btn"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z" fill="none" stroke="#111110" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+      <div class="icon-btn" id="s8down"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111110" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 15v4a3 3 0 003 3l4-9V2H5.7a2 2 0 00-2 1.7l-1.4 9A2 2 0 004.3 15z"/><path d="M17 2h3a2 2 0 012 2v7a2 2 0 01-2 2h-3"/></svg></div>
+    </div>
+    <div class="card" data-in="4.6" style="margin-top:12px;padding:16px 20px;margin-left:220px">
+      <div style="font-weight:700">What was wrong with this match?</div>
+      <div style="display:flex;gap:8px;margin-top:10px"><span class="chip" id="s8chip" data-in="5.3" style="background:var(--ink);color:#fff">Wrong location</span><span class="chip">Wrong cause</span><span class="chip">Skills don't fit</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 New matches -->
+<section class="scene" id="s9">
+  <div class="card" data-in="0.1" style="position:absolute;left:120px;top:60px;width:600px;overflow:hidden">
+    <div style="display:flex;align-items:center;gap:14px;background:var(--wash);padding:18px 22px;border-bottom:1px solid var(--line)">
+      <span id="s9bell" style="width:40px;height:40px;border-radius:50%;background:var(--yellow);display:grid;place-items:center;flex:none">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#111110" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+      </span>
+      <div><div class="display" style="font-size:20px;font-weight:800;color:var(--onWash)">1 new close match</div>
+      <div style="font-size:14px;color:var(--onWash)">New roles scoring 80% or more, found since you last opened the candidate.</div></div>
+    </div>
+    <div data-in="1.2" style="display:flex;align-items:center;gap:16px;padding:16px 22px">
+      <span style="font-weight:700;width:120px">Alex Morgan</span>
+      <span style="flex:1;color:var(--slate)">Board member · City Futures Trust (86%)</span>
+      <span style="font-weight:700">View →</span>
+    </div>
+  </div>
+  <div class="card" data-in="2.2" style="position:absolute;left:120px;top:250px;width:600px;padding:18px 22px;display:flex;align-items:center;gap:14px">
+    <div class="av" style="background:#2F5BD3;color:#fff">AM</div>
+    <div style="flex:1"><div style="font-weight:700">Alex Morgan <span class="chip" style="background:var(--yellow);font-size:12px;padding:2px 8px;margin-left:6px">1 new</span></div><div style="color:var(--slate);font-size:14px">Chief people officer, youth sport</div></div>
+    <span class="mono" style="font-size:13px;color:var(--slate)">05:00 refresh</span>
+  </div>
+  <div class="card" data-in="5.8" style="position:absolute;left:760px;top:60px;width:400px;padding:24px">
+    <div style="display:flex;justify-content:space-between;align-items:center"><span class="display" style="font-size:22px;font-weight:800">All roles</span><span class="mono" style="font-size:13px;color:var(--slate)">1,516 open</span></div>
+    <div style="margin-top:10px">
+      <div data-in="6.1" style="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line)"><span>Charity job boards</span><span class="mono">612</span></div>
+      <div data-in="6.3" style="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line)"><span>Executive search firms</span><span class="mono">388</span></div>
+      <div data-in="6.5" style="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line)"><span>Volunteering sites</span><span class="mono">341</span></div>
+      <div data-in="6.7" style="display:flex;justify-content:space-between;padding:9px 0"><span>Sector websites</span><span class="mono">175</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 Keep it active -->
+<section class="scene" id="s10">
+  <div class="card" data-in="0.1" style="position:absolute;left:120px;top:50px;width:620px">
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:16px 22px;border-bottom:1px solid var(--line)"><span class="display" style="font-size:20px;font-weight:800">Candidates</span><span style="font-size:13px;color:var(--subtle)">Most recently updated first</span></div>
+    <div style="display:flex;align-items:center;gap:14px;padding:14px 22px;border-bottom:1px solid var(--line)">
+      <div class="av" style="background:#2F5BD3;color:#fff">AM</div>
+      <div style="flex:1"><div style="font-weight:700">Alex Morgan</div><div style="color:var(--slate);font-size:14px">Opened today</div></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:14px;padding:14px 22px;position:relative">
+      <div class="av" style="background:#1E6B45;color:#fff">SP</div>
+      <div style="flex:1"><div style="font-weight:700">Sam Patel <span data-in="1.8" class="chip" style="display:inline-flex;background:#FDEFD9;color:#8A4B00;font-size:12px;padding:2px 8px;margin-left:6px">Paused · archives in 6 days</span></div><div style="color:var(--slate);font-size:14px">Not opened for 8 days</div></div>
+    </div>
+  </div>
+  <div class="hl" data-in="2.6" data-out="5.8" style="left:112px;top:178px;width:636px;height:80px"></div>
+  <div class="card" data-in="6.3" style="position:absolute;left:600px;top:150px;width:520px;padding:24px;box-shadow:0 20px 60px rgba(0,0,0,.18)">
+    <div class="eyebrow">Inactivity</div>
+    <div class="display" style="font-size:22px;font-weight:800;margin-top:4px">1 candidate was auto-archived</div>
+    <p style="font-size:15px;line-height:1.5;color:var(--slate);margin-top:8px">Nobody opened this candidate for 14 days, so matching stopped to save costs. Nothing is deleted.</p>
+    <div style="display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-top:14px">
+      <div style="flex:1"><div style="font-weight:700">Jordan Lee</div><div style="font-size:13px;color:var(--subtle)">Archived 27 November</div></div>
+      <span class="btn btn-secondary" id="s10restore" data-press="9.2" style="height:36px;padding:0 14px;font-size:14px">Restore</span>
+    </div>
+  </div>
+</section>
+
+<!-- 11 Get started -->
+<section class="scene" id="s11">
+  <div class="center" style="padding-top:130px">
+    <h2 class="display" data-in="0.2" style="font-size:46px;font-weight:800;text-align:center;line-height:1.15">Add an organisation,<br><span style="background:linear-gradient(transparent 62%, var(--yellow) 62%)">then your first candidate.</span></h2>
+    <div data-in="0.8" style="display:flex;gap:12px;margin-top:34px"><span class="btn btn-secondary">New organisation</span><span class="btn btn-primary">New candidate</span></div>
+  </div>
+</section>
+
+<div id="caption"></div>
+<div id="foot">Illustrative names and figures for demonstration</div>
+<div id="progress"></div>
+<div id="ring"></div>
+<svg id="cursor" viewBox="0 0 24 24"><path d="M4 2l15 11-6.5 1.2L16 21l-3 1.4-3.6-6.9L4 19.5z" fill="#111110" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
+
+<script src="narration.js"></script>
+<script>
+// ---- timeline ---------------------------------------------------------
+const SCENES = [
+  { id: "s1", label: "Welcome", dur: 6,
+    captions: [[0.4, "This is the Trustee Matcher. It finds trustee roles that fit each of your candidates."]] },
+  { id: "s2", label: "Home", dur: 7.5,
+    captions: [[0.4, "Home is where you start: add a new candidate or organisation from here."],
+               [3.9, "It also shows your candidates and how many open roles are being tracked."]],
+    cursor: [[0, 900, 560], [1.2, "#s2new"], [2.0, "#s2new", "click"], [3.6, 640, 400]] },
+  { id: "s3", label: "Organisations", dur: 6.5,
+    captions: [[0.4, "Every candidate belongs to an organisation, so create that first. Each one gets its own colour."]],
+    cursor: [[0, 700, 470], [2.3, "#s3sw"], [2.6, "#s3sw", "click"], [3.1, "#s3create"], [3.4, "#s3create", "click"], [4.6, 640, 470]] },
+  { id: "s4", label: "The brief", dur: 10,
+    captions: [[0.4, "Then add the candidate's brief: the causes they care about, their skills, and where they want roles."],
+               [5.8, "Strict criteria are rules every role must meet. Anything that breaks one is left out."]] },
+  { id: "s5", label: "Recruiter websites", dur: 9,
+    captions: [[0.4, "Recruiter websites lists open trustee roles from 25+ job boards and search firms, ranked against the brief."],
+               [4.8, "Before scoring, the matcher reads each full advert, role pack included."]] },
+  { id: "s6", label: "Why it matched", dur: 7,
+    captions: [[0.4, "Every match explains why. Only roles where everything lines up score highly; a weak fit scores lower."]] },
+  { id: "s7", label: "Charity websites", dur: 8.5,
+    captions: [[0.4, "Charity websites finds roles that are never advertised, by reading charities' own websites."],
+               [4.4, "Each match shows the evidence it found, quoted from the charity's site."]],
+    cursor: [[0, 900, 520], [1.0, "#s7run"], [1.3, "#s7run", "click"], [2.4, 700, 520]] },
+  { id: "s8", label: "Shortlist", dur: 8,
+    captions: [[0.4, "Star a role to add it to the candidate's shortlist."],
+               [3.7, "A thumbs-down on a poor match tells us why, so the matcher keeps getting sharper."]],
+    cursor: [[0, 640, 470], [1.2, "#s8star"], [1.5, "#s8star", "click"], [3.5, "#s8down"], [3.9, "#s8down", "click"], [5.0, "#s8chip"], [5.3, "#s8chip", "click"], [6.4, 1000, 470]] },
+  { id: "s9", label: "New matches", dur: 10.5,
+    captions: [[0.4, "Every morning at 05:00, the matcher checks for new roles. A new 80%+ match is flagged on Home."],
+               [5.6, "All roles shows every open role, from every recruiter website."]] },
+  { id: "s10", label: "Keep it active", dur: 12,
+    captions: [[0.4, "Keep opening the candidates you're working on. Not opened for a week: daily matching pauses."],
+               [6.0, "Two weeks: archived automatically. Nothing's lost, and you can restore it any time."]],
+    cursor: [[0, 900, 520], [8.6, "#s10restore"], [9.2, "#s10restore", "click"], [10.6, 900, 520]] },
+  { id: "s11", label: "Get started", dur: 5.5,
+    captions: [[0.4, "Add an organisation, then your first candidate."]] },
+];
+// With a voice-over (narration.js, written by narrate.py) scenes run as
+// long as the voice needs, captions follow the spoken lines, and each
+// scene's animation holds until the voice reaches the matching line.
+if (window.NARRATION) {
+  for (const s of SCENES) {
+    const n = window.NARRATION[s.id];
+    if (!n) continue;
+    s.dur = n.dur;
+    s.captions = n.lines.map(l => [l.at, l.caption]);
+    s.beats = n.lines.map(l => [l.design, l.at]);
+  }
+}
+let acc = 0;
+for (const s of SCENES) { s.start = acc; acc += s.dur; }
+const TOTAL = acc;
+window.TOUR = { total: TOTAL, scenes: SCENES.map(s => ({ id: s.id, start: s.start, dur: s.dur })) };
+
+// ---- helpers ------------------------------------------------------------
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const ease = x => { x = clamp(x); return 1 - Math.pow(1 - x, 3); };
+const easeIO = x => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const $ = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+
+// rings
+for (const el of $$("[data-ring]")) {
+  el.innerHTML = `<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" fill="none" stroke="#EFEFEA" stroke-width="7"/><circle class="arc" cx="32" cy="32" r="27" fill="none" stroke="#FECF05" stroke-width="7" stroke-linecap="round" stroke-dasharray="169.6" stroke-dashoffset="169.6"/></svg><div class="num">0%</div>`;
+}
+// dots
+$("#dots").innerHTML = SCENES.map(() => "<i></i>").join("");
+
+function applyScene(s, lt, real) {
+  const root = $("#" + s.id);
+  const fadeIn = ease(real / 0.45), fadeOut = 1 - ease((real - (s.dur - 0.4)) / 0.4);
+  root.style.opacity = Math.min(fadeIn, fadeOut);
+
+  for (const el of $$("[data-in]", root)) {
+    const p = ease((lt - parseFloat(el.dataset.in)) / 0.5);
+    let o = p, y = (1 - p) * 14;
+    if (el.dataset.out) { const q = ease((lt - parseFloat(el.dataset.out)) / 0.35); o *= 1 - q; }
+    el.style.opacity = o; el.style.transform = `translateY(${y}px)`;
+  }
+  for (const el of $$("[data-out]:not([data-in])", root)) {
+    el.style.opacity = 1 - ease((lt - parseFloat(el.dataset.out)) / 0.35);
+  }
+  for (const el of $$("[data-type]", root)) {
+    const [st, d] = el.dataset.type.split(",").map(Number);
+    const text = el.dataset.text, n = Math.round(clamp((lt - st) / d) * text.length);
+    el.textContent = text.slice(0, n);
+    el.classList.toggle("caret", lt >= st - 0.3 && lt < st + d + 0.5 && Math.floor(lt * 2.5) % 2 === 0);
+  }
+  for (const el of $$("[data-count]", root)) {
+    const [st, d, target] = el.dataset.count.split(",").map(Number);
+    el.textContent = Math.round(ease((lt - st) / d) * target).toLocaleString("en-GB");
+  }
+  for (const el of $$("[data-ring]", root)) {
+    const [st, score] = el.dataset.ring.split(",").map(Number);
+    const p = easeIO((lt - st) / 1.1) * score / 100;
+    $(".arc", el).setAttribute("stroke-dashoffset", (169.6 * (1 - p)).toFixed(2));
+    $(".num", el).textContent = Math.round(p * 100) + "%";
+  }
+  for (const el of $$("[data-sweep]", root)) {
+    el.style.transform = `scaleX(${ease((lt - parseFloat(el.dataset.sweep)) / 0.7)})`;
+  }
+  for (const el of $$("[data-mark]", root)) {
+    const p = ease((lt - parseFloat(el.dataset.mark)) / 0.7) * 100;
+    el.style.background = "linear-gradient(var(--wash), var(--wash)) no-repeat";
+    el.style.backgroundSize = p + "% 100%";
+  }
+  for (const el of $$("[data-bar]", root)) {
+    const [st, d] = el.dataset.bar.split(",").map(Number);
+    el.style.width = (easeIO((lt - st) / d) * 100) + "%";
+  }
+  for (const el of $$("[data-press]", root)) {
+    const d = lt - parseFloat(el.dataset.press);
+    el.style.transform = d > 0 && d < 0.2 ? "scale(0.95)" : "";
+    el.style.filter = d > 0 && d < 0.2 ? "brightness(0.92)" : "";
+  }
+  // scene-specific
+  if (s.id === "s9") {
+    const d = lt - 0.7, ring = d > 0 && d < 1.2 ? Math.sin(d * 28) * 16 * (1 - d / 1.2) : 0;
+    $("#s9bell").style.transform = `rotate(${ring}deg)`;
+  }
+  if (s.id === "s8") {
+    const starred = lt >= 1.5;
+    $("#s8starpath").setAttribute("fill", starred ? "#FECF05" : "none");
+    $("#s8star").style.background = starred ? "var(--wash)" : "";
+    $("#s8star").style.transform = lt > 1.5 && lt < 1.75 ? "scale(1.15)" : "";
+    $("#s8count").textContent = lt >= 1.9 ? "1 role" : "0 roles";
+    $("#s8down").style.background = lt >= 3.9 ? "var(--sunken)" : "";
+  }
+}
+
+function placeCursor(s, lt, real) {
+  const cur = $("#cursor"), ring = $("#ring");
+  const kf = s.cursor;
+  if (!kf) { cur.style.opacity = 0; ring.style.opacity = 0; return; }
+  const vis = Math.min(ease(real / 0.4), 1 - ease((real - (s.dur - 0.5)) / 0.4));
+  // a keyframe is [t, x, y] in scene pixels or [t, "#selector"] (aim at its centre)
+  const pt = k => {
+    if (typeof k[1] !== "string") return [k[1], k[2]];
+    const r = $(k[1]).getBoundingClientRect();
+    return [r.x + r.width / 2 - 4, r.y + r.height / 2 - 58];
+  };
+  const P = kf.map(pt);
+  let [x, y] = P[0];
+  for (let i = 0; i < kf.length - 1; i++) {
+    const t0 = kf[i][0], t1 = kf[i + 1][0], [x0, y0] = P[i], [x1, y1] = P[i + 1];
+    if (lt >= t0 && lt <= t1) { const p = easeIO((lt - t0) / Math.max(0.001, t1 - t0)); x = x0 + (x1 - x0) * p; y = y0 + (y1 - y0) * p; break; }
+    if (lt > t1) { x = x1; y = y1; }
+  }
+  // y in keyframes is relative to the scene area (below the 56px bar)
+  cur.style.opacity = vis; cur.style.left = x + "px"; cur.style.top = (y + 56) + "px";
+  let ro = 0, rs = 0.4;
+  for (const k of kf) if (k[k.length - 1] === "click") { const d = lt - k[0]; if (d >= 0 && d < 0.5) { ro = 1 - d / 0.5; rs = 0.4 + d * 2; } }
+  cur.style.transform = ro > 0.6 ? "scale(0.88)" : "";
+  ring.style.opacity = ro * vis; ring.style.left = (x - 20) + "px"; ring.style.top = (y + 56 - 20) + "px"; ring.style.transform = `scale(${rs})`;
+}
+
+// Animation time: real time until the next line's designed moment, then
+// held until the voice actually gets there, then running on.
+function animTime(s, lt) {
+  if (!s.beats) return lt;
+  let shift = 0;
+  for (const [design, actual] of s.beats) {
+    if (lt < actual) return Math.min(lt - shift, design);
+    shift = actual - design;
+  }
+  return lt - shift;
+}
+
+window.setTime = function (t) {
+  t = clamp(t, 0, TOTAL - 1e-6);
+  let idx = SCENES.findIndex(s => t >= s.start && t < s.start + s.dur);
+  if (idx < 0) idx = SCENES.length - 1;
+  SCENES.forEach((s, i) => { $("#" + s.id).style.display = i === idx ? "block" : "none"; });
+  const s = SCENES[idx], lt = t - s.start;
+  const at = animTime(s, lt);
+  applyScene(s, at, lt);
+  placeCursor(s, at, lt);
+  $("#label").textContent = s.label;
+  $$("#dots i").forEach((d, i) => d.classList.toggle("on", i === idx));
+  // caption: latest one whose time has passed, with a fade at each change and at the scene edges
+  let cap = null, capStart = 0, next = s.dur;
+  s.captions.forEach(([at, text], i) => { if (lt >= at) { cap = text; capStart = at; next = s.captions[i + 1] ? s.captions[i + 1][0] : s.dur; } });
+  const c = $("#caption");
+  if (cap) {
+    c.textContent = cap;
+    c.style.opacity = Math.min(ease((lt - capStart) / 0.35), 1 - ease((lt - (next - 0.3)) / 0.3));
+  } else c.style.opacity = 0;
+  $("#progress").style.width = (t / TOTAL * 100) + "%";
+};
+window.setTime(0);
+</script>
+</body>
+</html>
